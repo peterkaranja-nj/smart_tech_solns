@@ -13,13 +13,13 @@ const hamburger = document.getElementById('hamburger');
 const navLinks  = document.getElementById('navLinks');
 
 if (hamburger && navLinks) {
-  // Dark overlay behind drawer
+  // Overlay — starts below navbar so header stays fully visible
   const overlay = document.createElement('div');
   overlay.style.cssText = [
-    'position:fixed;inset:0;background:rgba(26,23,20,0.48);z-index:998;',
+    'position:fixed;top:72px;left:0;right:0;bottom:0;background:rgba(26,23,20,0.45);z-index:998;',
     'opacity:0;visibility:hidden;',
-    'transition:opacity 0.38s ease,visibility 0s linear 0.38s;',
-    'backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);'
+    'transition:opacity 0.26s ease,visibility 0s linear 0.26s;',
+    'backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);'
   ].join('');
   document.body.appendChild(overlay);
 
@@ -27,7 +27,7 @@ if (hamburger && navLinks) {
     navLinks.classList.add('open');
     hamburger.classList.add('open');
     document.body.style.overflow = 'hidden';
-    overlay.style.transition = 'opacity 0.38s ease,visibility 0s linear 0s';
+    overlay.style.transition = 'opacity 0.26s ease,visibility 0s linear 0s';
     overlay.style.visibility = 'visible';
     overlay.style.opacity = '1';
   }
@@ -36,7 +36,7 @@ if (hamburger && navLinks) {
     navLinks.classList.remove('open');
     hamburger.classList.remove('open');
     document.body.style.overflow = '';
-    overlay.style.transition = 'opacity 0.38s ease,visibility 0s linear 0.38s';
+    overlay.style.transition = 'opacity 0.26s ease,visibility 0s linear 0.26s';
     overlay.style.opacity = '0';
     overlay.style.visibility = 'hidden';
   }

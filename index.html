@@ -27,7 +27,17 @@
   pointer-events: none;
 }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 52px 0 60px; }
-@media(max-width:900px){ .hero-grid { grid-template-columns:1fr; gap:40px; padding:40px 0 40px; } }
+@media(max-width:900px){ .hero-grid { grid-template-columns:1fr; gap:32px; padding:36px 0 36px; } }
+@media(max-width:768px){
+  .hero-img-wrap { aspect-ratio: 16/9; }
+  .hero-ctas { margin-bottom: 28px; }
+  .hero-lead { margin-bottom: 24px; }
+}
+@media(max-width:480px){
+  .hero-grid { gap:24px; padding:24px 0 28px; }
+  .hero-ctas { margin-bottom: 20px; }
+  .hero-stats { width:100%; }
+}
 
 .hero-h1 {
   font-size: clamp(38px, 5vw, 58px); font-weight: 800;
