@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Tech Solns | Creative Solutions. Powerful Impact.</title>
+<meta name="description" content="Premium graphic design, business branding, print and digital services in Nairobi, Kenya. 200+ projects delivered."/>
+<link rel="icon" type="image/x-icon" href="assets/images/favicon.ico"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+<style>
+/* ── HOME SPECIFIC ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: var(--nav-h); overflow: hidden; position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; top: -10%; right: -8%; width: 700px; height: 700px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(253,133,0,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: -5%; width: 400px; height: 400px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(0,99,153,0.04) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 52px 0 60px; }
+@media(max-width:900px){ .hero-grid { grid-template-columns:1fr; gap:40px; padding:40px 0 40px; } }
+
+.hero-h1 {
+  font-size: clamp(38px, 5vw, 58px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.07; margin-bottom: 22px;
+}
+.hero-h1 em { font-style: normal; color: var(--orange); }
+.hero-lead { font-size: 17px; line-height: 1.68; color: var(--text-muted); max-width: 460px; margin-bottom: 38px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 52px; }
+.hero-stats { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--white); width: fit-content; }
+.hstat { padding: 18px 28px; text-align: center; border-right: 1px solid var(--border); }
+.hstat:last-child { border-right: none; }
+.hstat-n { font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; line-height: 1; }
+.hstat-n span { color: var(--orange); }
+.hstat-l { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; letter-spacing: 0.02em; }
+
+.hero-visual { position: relative; }
+.hero-img-wrap {
+  border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4/5;
+  box-shadow: 0 24px 80px rgba(26,23,20,0.18);
+}
+.hero-img-wrap img { width:100%; height:100%; object-fit:cover; }
+
+.h-badge {
+  position: absolute; background: var(--white); border-radius: var(--r-md);
+  padding: 14px 18px; box-shadow: 0 8px 32px rgba(26,23,20,0.13);
+  border: 1px solid var(--border); display: flex; align-items: center; gap: 12px;
+}
+.h-badge-1 { bottom: 36px; left: -30px; animation: floatY 3s ease-in-out infinite; }
+.h-badge-2 { top: 36px; right: -24px; animation: floatY 3.4s ease-in-out infinite 0.6s; background: var(--dark); }
+@keyframes floatY { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+.h-badge-icon { width:42px; height:42px; background:var(--orange); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.h-badge-icon svg { width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2.5; stroke-linecap:round; }
+.h-badge-n { font-size:22px; font-weight:800; color:var(--text); line-height:1; }
+.h-badge-d { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.h-badge-2-lbl { font-size:10px; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px; }
+.h-badge-2-val { font-size:14px; font-weight:700; color:var(--white); }
+@media(max-width:900px){ .h-badge-1{left:12px;bottom:20px;} .h-badge-2{right:12px;top:20px;} }
+
+/* Clients strip */
+.clients-strip { background:var(--white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:20px 0; }
+.clients-inner { display:flex; align-items:center; gap:28px; flex-wrap:wrap; justify-content:center; }
+.clients-lbl { font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-light); white-space:nowrap; flex-shrink:0; padding-right:4px; border-right:1px solid var(--border-dark); }
+.clients-tags { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+.client-chip { display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; color:var(--text-muted); letter-spacing:0.03em; }
+.client-chip svg { width:14px; height:14px; stroke:var(--orange); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+
+/* Why grid */
+.why-bg { background:var(--surface); }
+.why-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+@media(max-width:900px){ .why-cards{ grid-template-columns:1fr 1fr; } }
+@media(max-width:480px){ .why-cards{ grid-template-columns:1fr; } }
+.why-card {
+  background:var(--white); padding:36px 28px;
+  border-radius:var(--r-lg); border:1px solid var(--border);
+  position:relative; overflow:hidden;
+  transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.why-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--orange), #e06d00);
+  transform:scaleX(0); transform-origin:left; transition:transform 0.3s;
+}
+.why-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(26,23,20,0.1); border-color:transparent; }
+.why-card:hover::before { transform:scaleX(1); }
+.why-icon { width:52px; height:52px; border-radius:var(--r-md); display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+.why-icon.or { background:linear-gradient(135deg, rgba(253,133,0,0.16), rgba(253,133,0,0.06)); }
+.why-icon.bl { background:linear-gradient(135deg, rgba(0,99,153,0.14), rgba(0,99,153,0.05)); }
+.why-icon svg { width:26px; height:26px; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.why-icon.or svg { stroke:var(--orange); }
+.why-icon.bl svg { stroke:var(--blue); }
+.why-h { font-size:15px; font-weight:700; margin-bottom:10px; line-height:1.3; }
+.why-p { font-size:13.5px; color:var(--text-muted); line-height:1.65; }
+.dark-feature { background:var(--dark); border-radius:var(--r-lg); padding:44px 48px; margin-top:20px; display:flex; align-items:center; gap:48px; }
+@media(max-width:768px){ .dark-feature{ flex-direction:column; gap:28px; padding:36px 24px; } }
+.df-h { font-size:26px; font-weight:800; color:var(--white); letter-spacing:-0.015em; margin:0 0 10px; line-height:1.2; }
+.df-p { font-size:15px; color:rgba(255,255,255,0.48); line-height:1.65; max-width:480px; }
+.df-icon { flex-shrink:0; width:90px; height:90px; border-radius:var(--r-md); background:rgba(253,133,0,0.12); border:1px solid rgba(253,133,0,0.2); display:flex; align-items:center; justify-content:center; }
+.df-icon svg { width:44px; height:44px; stroke:var(--orange); fill:none; stroke-width:1.5; stroke-linecap:round; }
+
+/* Services */
+.serv-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:20px; flex-wrap:wrap; }
+.serv-head h2 { margin-top:10px; }
+.view-all { font-size:13px; font-weight:700; color:var(--orange); text-decoration:none; display:flex; align-items:center; gap:6px; white-space:nowrap; transition:gap 0.2s; }
+.view-all:hover { gap:10px; }
+.view-all svg { width:15px; height:15px; stroke:var(--orange); fill:none; stroke-width:2.5; stroke-linecap:round; }
+.serv-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+@media(max-width:1100px){ .serv-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){ .serv-grid{grid-template-columns:1fr;} }
+.serv-card { border-radius:var(--r-md); overflow:hidden; border:1px solid var(--border); background:var(--white); text-decoration:none; color:inherit; display:block; transition:transform 0.28s,box-shadow 0.28s; }
+.serv-card:hover { transform:translateY(-6px); box-shadow:0 14px 48px rgba(26,23,20,0.11); }
+.serv-img { position:relative; aspect-ratio:4/3; overflow:hidden; }
+.serv-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+.serv-card:hover .serv-img img { transform:scale(1.07); }
+.serv-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(26,23,20,0.6) 0%, transparent 55%); opacity:0; transition:opacity 0.3s; display:flex; align-items:flex-end; padding:18px 20px; }
+.serv-card:hover .serv-overlay { opacity:1; }
+.serv-overlay span { color:#fff; font-size:13px; font-weight:700; }
+.serv-body { padding:22px; }
+.serv-tag { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
+.serv-h { font-size:17px; font-weight:700; margin-bottom:8px; line-height:1.3; }
+.serv-p { font-size:13.5px; color:var(--text-muted); line-height:1.6; }
+
+/* Process dark */
+.proc-wrap { background:var(--dark); border-radius:var(--r-xl); padding:72px 56px; }
+@media(max-width:768px){ .proc-wrap{padding:48px 24px; border-radius:var(--r-lg);} }
+.proc-head { text-align:center; margin-bottom:52px; }
+.proc-head h2 { font-size:34px; font-weight:800; color:var(--white); letter-spacing:-0.02em; line-height:1.2; }
+
+/* Testimonials */
+.t-wrap { display:grid; grid-template-columns:1fr 2fr; gap:60px; align-items:start; }
+@media(max-width:900px){ .t-wrap{grid-template-columns:1fr; gap:36px;} }
+.t-left h2 { margin:0 0 14px; font-size:30px; }
+.t-left p { font-size:15px; color:var(--text-muted); line-height:1.65; margin-bottom:28px; }
+.t-nav { display:flex; gap:10px; }
+.t-btn {
+  width:44px; height:44px; border-radius:50%; border:1.5px solid var(--border-dark);
+  background:var(--white); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s;
+}
+.t-btn:hover { border-color:var(--orange); background:var(--orange); }
+.t-btn svg { width:18px; height:18px; stroke:var(--text-muted); fill:none; stroke-width:2.5; stroke-linecap:round; transition:stroke 0.2s; }
+.t-btn:hover svg { stroke:#fff; }
+.t-card { background:var(--white); border-radius:var(--r-xl); padding:44px; border:1px solid var(--border); position:relative; overflow:hidden; }
+.t-qmark { position:absolute; top:20px; right:28px; font-size:110px; font-weight:800; color:rgba(253,133,0,0.06); line-height:1; font-family:serif; user-select:none; }
+.t-stars { display:flex; gap:3px; margin-bottom:20px; }
+.t-star { color:var(--orange); font-size:16px; }
+.t-text { font-size:16.5px; line-height:1.72; color:var(--text); font-style:italic; margin-bottom:28px; position:relative; z-index:1; }
+.t-author { display:flex; align-items:center; gap:14px; }
+.t-av { width:46px; height:46px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:#fff; flex-shrink:0; }
+.t-name { font-size:14px; font-weight:700; }
+.t-role { font-size:12px; color:var(--text-muted); margin-top:2px; }
+.t-dots { display:flex; gap:6px; margin-top:22px; }
+.t-dot { width:6px; height:6px; border-radius:50%; background:var(--border-dark); cursor:pointer; transition:all 0.3s; }
+.t-dot.on { width:22px; border-radius:3px; background:var(--orange); }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/logo.png" alt="Smart Tech Solns"/>
+        <div><div class="nav-logo-text">Smart Tech Solns</div><div class="nav-logo-sub">Creative Agency</div></div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="training.html">Training</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta-btn">Get a Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-h1 hero-anim-1"><span style="font-size:1.22em;display:block;line-height:1.04;margin-bottom:4px;">Creative Solutions.</span><em>Powerful Impact.</em></h1>
+        <p class="hero-lead hero-anim-2">We transform your brand into a compelling visual story that drives growth, commands attention, and leaves a lasting impression across every touchpoint.</p>
+        <div class="hero-ctas hero-anim-3">
+          <a href="contact.html" class="btn btn-primary">Start Your Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="portfolio.html" class="btn btn-outline">View Our Work</a>
+        </div>
+        <div class="hero-stats hero-anim-4">
+          <div class="hstat"><div class="hstat-n">200<span>+</span></div><div class="hstat-l">Projects Delivered</div></div>
+          <div class="hstat"><div class="hstat-n">5<span>★</span></div><div class="hstat-l">Client Rating</div></div>
+          <div class="hstat"><div class="hstat-n">4<span>+</span></div><div class="hstat-l">Years Active</div></div>
+        </div>
+      </div>
+      <div class="hero-visual hero-anim-img">
+        <div class="hero-img-wrap">
+          <img src="assets/images/hero.jpg" alt="Designer working on creative project" loading="eager"/>
+        </div>
+        <div class="h-badge h-badge-1">
+          <div class="h-badge-icon"><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+          <div><div class="h-badge-n">150%</div><div class="h-badge-d">Avg. Brand Growth</div></div>
+        </div>
+        <div class="h-badge h-badge-2">
+          <div><div class="h-badge-2-lbl">Active Projects</div><div class="h-badge-2-val">✦ 12 Running Now</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients-strip">
+  <div class="container">
+    <div class="clients-inner">
+      <span class="clients-lbl">Trusted By</span>
+      <div class="clients-tags">
+        <div class="client-chip"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Startups</div>
+        <div class="client-chip"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Churches</div>
+        <div class="client-chip"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>Entrepreneurs</div>
+        <div class="client-chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Event Organizers</div>
+        <div class="client-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Online Brands</div>
+        <div class="client-chip"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>Schools</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section why-bg">
+  <div class="container">
+    <div class="text-center reveal">
+      <h2 class="section-h2">Where Creativity Meets<br/>Technical Excellence</h2>
+      <p class="section-sub">We bridge the gap between bold creative vision and professional execution, delivering results that actually move the needle for your business.</p>
+    </div>
+    <div style="margin-top:40px;">
+      <div class="why-cards reveal">
+        <div class="why-card">
+          <div class="why-icon or"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div class="why-h">Elite Design Quality</div>
+          <div class="why-p">Precision-crafted visuals that align with your brand values and command attention in every market.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon bl"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="why-h">Fast Turnaround</div>
+          <div class="why-p">We respect your deadlines. Professional delivery without ever compromising on quality or creativity.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon or"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="why-h">Reliable & Consistent</div>
+          <div class="why-p">Transparent pricing, honest timelines, and consistent quality across every single project.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon bl"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="why-h">Client-First Mindset</div>
+          <div class="why-p">Your vision drives every decision. We listen, strategize, and execute based on your unique goals.</div>
+        </div>
+      </div>
+      <div class="dark-feature reveal rd2">
+        <div class="df-content">
+          <div class="df-h">Technical Rigor at Every Level</div>
+          <div class="df-p">From pixel-perfect logos to large-format print to full digital brand systems. We apply professional-grade standards to every deliverable, ensuring your brand looks elite across every single touchpoint.</div>
+        </div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="serv-head reveal">
+      <div>
+        <h2 class="section-h2">Our Featured Services</h2>
+      </div>
+      <a href="services.html" class="view-all">View All Services <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="serv-grid">
+      <a href="services.html" class="serv-card reveal">
+        <div class="serv-img">
+          <img src="assets/images/miss%20kate%20poster.png" alt="Poster design for Miss Kate" loading="lazy"/>
+          <div class="serv-overlay"><span>Explore Service →</span></div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-tag">Creative</div>
+          <div class="serv-h">Graphic Design</div>
+          <div class="serv-p">Logos, flyers, posters, brochures, social media content and full brand identities that make you unforgettable.</div>
+        </div>
+      </a>
+      <a href="services.html" class="serv-card reveal rd1">
+        <div class="serv-img">
+          <img src="assets/images/smart%20tech%20main%20poster.jpeg" alt="Smart Tech Solns brand poster" loading="lazy"/>
+          <div class="serv-overlay"><span>Explore Service →</span></div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-tag">Branding</div>
+          <div class="serv-h">Business & Office Branding</div>
+          <div class="serv-p">Business cards, letterheads, staff IDs, office décor and wall arts that build a commanding corporate presence.</div>
+        </div>
+      </a>
+      <a href="services.html" class="serv-card reveal rd2">
+        <div class="serv-img">
+          <img src="assets/images/TEARDROPS.jpeg" alt="Teardrop flags print work" loading="lazy"/>
+          <div class="serv-overlay"><span>Explore Service →</span></div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-tag">Print</div>
+          <div class="serv-h">Print & Large Format</div>
+          <div class="serv-p">Roll-up banners, teardrops, backdrops, event boards, stickers: high-impact displays that stop the crowd.</div>
+        </div>
+      </a>
+      <a href="services.html#software" class="serv-card reveal rd3">
+        <div class="serv-img">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80&auto=format&fit=crop" alt="Software engineering" loading="lazy"/>
+          <div class="serv-overlay"><span>Explore Service →</span></div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-tag">Tech</div>
+          <div class="serv-h">Software Engineering</div>
+          <div class="serv-p">Web apps, mobile apps, system integrations and custom software solutions built for Kenyan businesses.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-sm" style="background:var(--white);">
+  <div class="container">
+    <div class="proc-wrap reveal">
+      <div class="proc-head">
+        <h2>Our Proven Process</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step"><div class="step-num">01</div><div class="step-h">Discovery</div><div class="step-p">We learn your brand, audience and goals in depth before anything else</div></div>
+        <div class="process-step"><div class="step-num">02</div><div class="step-h">Strategy</div><div class="step-p">A tailored creative direction built around your specific business goals</div></div>
+        <div class="process-step"><div class="step-num">03</div><div class="step-h">Design</div><div class="step-p">Precision execution with revisions until every detail is exactly right</div></div>
+        <div class="process-step"><div class="step-num">04</div><div class="step-h">Delivery</div><div class="step-p">Final files, print-ready or web-ready, delivered on time, every time</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="t-wrap">
+      <div class="t-left reveal">
+        <h2 class="section-h2">What Our Clients Say</h2>
+        <p>Real words from real businesses we've helped grow and transform.</p>
+        <div class="t-nav">
+          <button class="t-btn" id="prevT" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+          <button class="t-btn" id="nextT" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="t-card">
+          <div class="t-qmark">"</div>
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text" id="tText">"Smart Tech Solns completely transformed how our brand looks and feels. The logo and branding package they created gave us the professional edge we needed to win bigger clients. Fast, professional, and genuinely talented."</p>
+          <div class="t-author">
+            <div class="t-av" id="tAv">MC</div>
+            <div><div class="t-name" id="tName">Marcus C.</div><div class="t-role" id="tRole">CEO, Zenith Systems</div></div>
+          </div>
+          <div class="t-dots" id="tDots">
+            <div class="t-dot on" data-i="0"></div>
+            <div class="t-dot" data-i="1"></div>
+            <div class="t-dot" data-i="2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div class="orange-card reveal">
+      <div class="cta-section">
+        <h2>Ready to Transform Your Brand?</h2>
+        <p>Join 200+ businesses across Kenya who trust Smart Tech Solns to make their brand extraordinary.</p>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn btn-white">Schedule a Strategy Call</a>
+          <a href="https://wa.me/254794946831" class="btn btn-outline-white" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo"><img src="assets/images/logo.png" alt="Logo"/><span class="footer-logo-text">Smart Tech Solns</span></a>
+          <p class="footer-tagline">Engineering elite-grade creative solutions for high-performance brands across Kenya and beyond. Creative Solutions. Powerful Impact.</p>
+          <div class="footer-contact-info">
+            <a href="mailto:smarttechsolns001@gmail.com"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>smarttechsolns001@gmail.com</a>
+            <a href="tel:+254794946831"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+254 794 946 831</a>
+          </div>
+          <div class="footer-social">
+            <a href="https://instagram.com/_smart_tech_solns" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://wa.me/254794946831" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+            <a href="mailto:smarttechsolns001@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="training.html">Training</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Graphic Design</a></li>
+            <li><a href="services.html">Business Branding</a></li>
+            <li><a href="services.html">Print & Large Format</a></li>
+            <li><a href="services.html">Digital Services</a></li>
+            <li><a href="training.html">Design Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:smarttechsolns001@gmail.com">Email Us</a></li>
+            <li><a href="https://wa.me/254794946831" target="_blank">WhatsApp</a></li>
+            <li><a href="tel:+254794946831">Call Us</a></li>
+            <li><a href="contact.html">Contact Form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Smart Tech Solns. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="https://peterkaranjadev.vercel.app/" target="_blank" rel="noopener" class="dev-link">Created by Karanja</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254794946831" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+const testimonials = [
+  { text: '"Smart Tech Solns completely transformed how our brand looks and feels. The logo and branding package they created gave us the professional edge we needed to win bigger clients. Fast, professional, and genuinely talented."', name: 'Marcus C.', role: 'CEO, Zenith Systems', av: 'MC' },
+  { text: '"Outstanding work on our event backdrop and roll-up banners. Everything arrived on time, the print quality was exceptional, and the design was exactly what we envisioned. Will absolutely work with them again."', name: 'Amara N.', role: 'Event Coordinator, Nairobi', av: 'AN' },
+  { text: '"Enrolled in their Photoshop training and it completely changed my freelance career. The practical approach and real client projects gave me skills I actually use every single day. Highly recommend to anyone serious about design."', name: 'Kevin O.', role: 'Freelance Designer', av: 'KO' },
+];
+let cur = 0;
+function showT(i) {
+  cur = i;
+  document.getElementById('tText').textContent = testimonials[i].text;
+  document.getElementById('tName').textContent = testimonials[i].name;
+  document.getElementById('tRole').textContent = testimonials[i].role;
+  document.getElementById('tAv').textContent = testimonials[i].av;
+  document.querySelectorAll('.t-dot').forEach((d,di) => d.classList.toggle('on', di===i));
+}
+document.getElementById('nextT').addEventListener('click', () => showT((cur+1)%testimonials.length));
+document.getElementById('prevT').addEventListener('click', () => showT((cur-1+testimonials.length)%testimonials.length));
+document.querySelectorAll('.t-dot').forEach(d => d.addEventListener('click', () => showT(+d.dataset.i)));
+</script>
+</body>
+</html>

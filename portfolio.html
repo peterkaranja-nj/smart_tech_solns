@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio | Smart Tech Solns</title>
+<meta name="description" content="Explore Smart Tech Solns portfolio of graphic design, branding, print and digital projects."/>
+<link rel="icon" type="image/x-icon" href="favicon.ico"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+<style>
+.page-h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin:14px 0 18px;}
+.page-lead{font-size:17px;color:var(--text-muted);line-height:1.7;max-width:560px;}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.filter-btn{font-family:var(--font);font-size:13px;font-weight:600;padding:9px 20px;border-radius:999px;border:1.5px solid var(--border-dark);background:var(--white);color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange);}
+.filter-btn.active{background:var(--orange);border-color:var(--orange);color:var(--white);}
+
+/* MASONRY GRID */
+.portfolio-grid{columns:3;gap:20px;column-fill:balance;}
+@media(max-width:900px){.portfolio-grid{columns:2;}}
+@media(max-width:560px){.portfolio-grid{columns:1;}}
+.portfolio-item{break-inside:avoid;margin-bottom:20px;border-radius:var(--r-md);overflow:hidden;position:relative;cursor:pointer;display:block;}
+.portfolio-item.hidden{display:none;}
+.portfolio-item img{width:100%;height:auto;display:block;transition:transform 0.5s;}
+.portfolio-item:hover img{transform:scale(1.05);}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,23,20,0.85) 0%,transparent 55%);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;}
+.portfolio-item:hover .portfolio-overlay{opacity:1;}
+.po-cat{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);margin-bottom:5px;}
+.po-title{font-size:15px;font-weight:700;color:#fff;}
+.portfolio-item.logo-item img{object-fit:contain;background:#f4f1ee;padding:32px;min-height:220px;}
+</style>
+</head>
+<body>
+<nav id="mainNav"><div class="container"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><img src="assets/images/logo.png" alt="Logo"/><div><div class="nav-logo-text">Smart Tech Solns</div><div class="nav-logo-sub">Creative Agency · Nairobi</div></div></a>
+  <div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="training.html">Training</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div class="nav-right">
+    <a href="contact.html" class="btn btn-primary btn-sm nav-cta-btn">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</div></div></nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="text-center reveal" style="max-width:680px;margin:0 auto;">
+      <h1 class="page-h1" style="margin-left:auto;margin-right:auto;">Crafted With Precision.<br/>Delivered With Impact.</h1>
+      <p class="page-lead" style="margin:0 auto;">A curated selection of brand identities, print collateral, digital assets and large-format displays we've built for clients across Kenya.</p>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;background:var(--white);">
+  <div class="container">
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="filter-btn active" data-cat="all">All Work</button>
+      <button class="filter-btn" data-cat="branding">Branding</button>
+      <button class="filter-btn" data-cat="print">Print</button>
+      <button class="filter-btn" data-cat="social">Posters & Social</button>
+      <button class="filter-btn" data-cat="software">Software</button>
+    </div>
+    <div class="portfolio-grid reveal" id="portfolioGrid">
+      <div class="portfolio-item logo-item" data-cat="branding"><img src="assets/images/sole%20fab%20logo.png" alt="Sole Fab logo design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Branding</div><div class="po-title">Logo Design: Sole Fab</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/TEARDROPS.jpeg" alt="Teardrop flags outdoor display" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Teardrop Flags: Outdoor Event Display</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/sallie's%20wear%20poster.png" alt="Sallie's Wear brand poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Brand Poster: Sallie's Wear</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/smart%20tech%20main%20poster.jpeg" alt="Smart Tech Solns campaign poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Campaign Poster: Smart Tech Solns</div></div></div>
+      <div class="portfolio-item logo-item" data-cat="branding"><img src="assets/images/urban%20logo.png" alt="Urban brand logo design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Branding</div><div class="po-title">Logo Design: Urban Brand</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/church%20poster.png" alt="Church event poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Event Poster: Church Ministry</div></div></div>
+      <div class="portfolio-item logo-item" data-cat="branding"><img src="assets/images/car%20logo.png" alt="Auto business logo design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Branding</div><div class="po-title">Logo Design: Auto Business</div></div></div>
+      <div class="portfolio-item" data-cat="branding"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80&auto=format&fit=crop" alt="Brand identity stationery design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Branding</div><div class="po-title">Brand Identity: Stationery Suite</div></div></div>
+      <div class="portfolio-item" data-cat="branding"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format&fit=crop" alt="Brand style guide design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Branding</div><div class="po-title">Brand Guidelines: Style Guide</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/mothers%20day%20poster.png" alt="Mother's Day promotional poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Promo Poster: Mother's Day</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/notebook%20printing.jpeg" alt="Branded notebook printing" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Branded Notebooks: Corporate Print</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/nurseled%20poster.jpeg" alt="Nurseled brand poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Brand Poster: Nurseled</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/ruracio%20poster.png" alt="Ruracio event poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Event Poster: Ruracio</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/t-shirt%20printing.jpeg" alt="Branded t-shirt printing" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Branded Apparel: T-Shirt Printing</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/miss%20kate%20poster.png" alt="Miss Kate promotional poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Promo Poster: Miss Kate</div></div></div>
+      <div class="portfolio-item" data-cat="social"><img src="assets/images/maurice%20poster.png" alt="Maurice promotional poster" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Poster Design</div><div class="po-title">Promo Poster: Maurice</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/mug%20printing.jpeg" alt="Branded mug printing" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Branded Mugs: Corporate Gifting</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/hoody%20printing.jpeg" alt="Custom hoodie printing" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Custom Hoodies: Branded Apparel</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/branded%20leather%20book%20printing.jpeg" alt="Branded leather book printing" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Leather Books: Premium Branded Print</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/Burial%20cards.jpeg" alt="Burial memorial cards print" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Memorial Cards: Burial Print</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/Lavender%20fields%20in%20a%20soap%20label.png" alt="Lavender soap product label design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Product Label: Lavender Soap</div></div></div>
+      <div class="portfolio-item" data-cat="print"><img src="assets/images/Ocean%20breeze%20dish%20wash%20label%20design.png" alt="Ocean breeze dish wash label design" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Print</div><div class="po-title">Product Label: Ocean Breeze Dish Wash</div></div></div>
+      <div class="portfolio-item" data-cat="software"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop" alt="Web development code" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Software Engineering</div><div class="po-title">Web App: Business Management System</div></div></div>
+      <div class="portfolio-item" data-cat="software"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format&fit=crop" alt="Developer coding on laptop" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Software Engineering</div><div class="po-title">Custom Software: E-commerce Platform</div></div></div>
+      <div class="portfolio-item" data-cat="software"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80&auto=format&fit=crop" alt="Clean code on laptop screen" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Software Engineering</div><div class="po-title">IT Consulting: Infrastructure Setup</div></div></div>
+      <div class="portfolio-item" data-cat="software"><img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600&q=80&auto=format&fit=crop" alt="Mobile app development" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Software Engineering</div><div class="po-title">Mobile App: Client Booking System</div></div></div>
+      <div class="portfolio-item" data-cat="software"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80&auto=format&fit=crop" alt="Server and database infrastructure" loading="lazy"/><div class="portfolio-overlay"><div class="po-cat">Software Engineering</div><div class="po-title">Database & API: System Integration</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm"><div class="container"><div class="orange-card reveal"><div class="cta-section">
+  <h2>Have a Project in Mind?</h2>
+  <p>Tell us what you're working on and we'll bring it to life with precision and creativity.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn btn-white">Start Your Project</a>
+    <a href="https://wa.me/254794946831" class="btn btn-outline-white" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</div></div></div></section>
+
+<footer><div class="footer-main"><div class="container">
+  <div class="footer-grid">
+    <div><a href="index.html" class="footer-logo"><img src="assets/images/logo.png" alt="Logo"/><span class="footer-logo-text">Smart Tech Solns</span></a><p class="footer-tagline">Engineering elite-grade creative solutions for high-performance brands across Kenya and beyond.</p><div class="footer-contact-info"><a href="mailto:smarttechsolns001@gmail.com"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>smarttechsolns001@gmail.com</a><a href="tel:+254794946831"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+254 794 946 831</a></div><div class="footer-social"><a href="https://instagram.com/_smart_tech_solns" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="https://wa.me/254794946831" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a><a href="mailto:smarttechsolns001@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a></div></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="training.html">Training</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Graphic Design</a></li><li><a href="services.html">Business Branding</a></li><li><a href="services.html">Print & Large Format</a></li><li><a href="services.html">Digital Services</a></li><li><a href="training.html">Design Training</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:smarttechsolns001@gmail.com">Email Us</a></li><li><a href="https://wa.me/254794946831" target="_blank">WhatsApp</a></li><li><a href="tel:+254794946831">Call Us</a></li><li><a href="contact.html">Contact Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Smart Tech Solns. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="https://peterkaranjadev.vercel.app/" target="_blank" rel="noopener" class="dev-link">Created by Karanja</a></div></div>
+</div></div></footer>
+<a href="https://wa.me/254794946831" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="assets/js/main.js"></script>
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const cat = this.dataset.cat;
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) item.classList.remove('hidden');
+      else item.classList.add('hidden');
+    });
+  });
+});
+</script>
+</body></html>
